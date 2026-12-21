@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DISHA 2026 · India Talent Day | Be University</title>
+<script>
+// ===========================================================================
+// DISHA 2026    |    START HERE    |    SEVEN IMAGE LINKS + BE UNIVERSITY
+// ===========================================================================
+// Paste each address BETWEEN the empty double quotes. Keep the commas.
+// Use a direct image address that your colleagues can open, or a relative
+// path such as "images/showcase.jpg" if the folder travels with this page.
+// For SharePoint, test the actual image URL with an employee account.
+// A sharing page or folder address usually returns HTML instead of an image.
+// Leave unused URLs empty. No photos are embedded in this file.
+//
+// FIND "IMAGE 01" THROUGH "IMAGE 07" TO JUMP TO A SPECIFIC PHOTO.
+// The first four feed the cover, photo viewer, Day chapters and story windows.
+// Choose wide photos with room around faces for the desktop and phone crops.
+
+const IMAGES = {
+  // IMAGE 01   |   EXPLORE   |   DEPARTMENTAL SHOWCASES
+  EXPLORE: "",
+
+  // IMAGE 02   |   CONNECT   |   TECHNICAL TALKS AND PANELS
+  CONNECT: "",
+
+  // IMAGE 03   |   INNOVATE  |   #BEHACKFEST
+  INNOVATE: "",
+
+  // IMAGE 04   |   GROW      |   CAREER STORIES AND SPEED MENTORING
+  GROW: "",
+
+  // -------------------------------------------------------------------------
+  // PEOPLE OF DISHA    |    THREE SEPARATE PORTRAITS
+  // Use full-color originals. The page applies sepia only in the overview.
+  // These slots never borrow images from the four event photos above.
+  // -------------------------------------------------------------------------
+
+  // IMAGE 05   |   EMPLOYEE 1   |   LEFT   |   COPPER SEPIA
+  PERSON_1: "",
+
+  // IMAGE 06   |   EMPLOYEE 2   |   CENTER |   SILVER SEPIA
+  PERSON_2: "",
+
+  // IMAGE 07   |   EMPLOYEE 3   |   RIGHT  |   GOLDEN SEPIA
+  PERSON_3: ""
+};
+
+// BE UNIVERSITY   |   PASTE THE DESTINATION LINK BELOW.
+// The link stays hidden when this field is blank.
+const BE_U_URL = "";
+
+// ===========================================================================
+// PEOPLE OF DISHA    |    APPROVED EMPLOYEE COPY
+// ===========================================================================
+// name  = full name and role.  quote = pull quote without quotation marks.
+// story = longer first-person account.  alt = short portrait description.
+// Use “curly quotes” inside text or escape straight double quotes with \".
+// For a paragraph break, type \n\n inside the quotes on the same line.
+// x and y set the crop position, from 0 (left/top) to 100 (right/bottom).
+// The People section disappears if all three entries and portraits are empty.
+const people = [
+  // EMPLOYEE 1   |   COPY FOR IMAGE 05
+  {
+    url: IMAGES.PERSON_1,
+    name: "",
+    quote: "",
+    story: "",
+    alt: "",
+    x: 50, y: 32
+  },
+  // EMPLOYEE 2   |   COPY FOR IMAGE 06
+  {
+    url: IMAGES.PERSON_2,
+    name: "",
+    quote: "",
+    story: "",
+    alt: "",
+    x: 50, y: 32
+  },
+  // EMPLOYEE 3   |   COPY FOR IMAGE 07
+  {
+    url: IMAGES.PERSON_3,
+    name: "",
+    quote: "",
+    story: "",
+    alt: "",
+    x: 50, y: 32
+  },
+];
+
+// ===========================================================================
+// THE DAY    |    PHOTO CAPTIONS, CROPS AND ARTICLE COPY
+// ===========================================================================
+// caption = short line on the cover and in Photos. Blank uses the topic.
+// alt = describe the actual photo for a reader using a screen reader.
+// focus and phoneFocus = horizontal crop position from 0 to 100.
+// title and intro appear on the page. detail appears in Learn more.
+const events = [
+  // EVENT 01   |   EXPLORE
+  {
+    url: IMAGES.EXPLORE,
+    caption: "",
+    alt: "",
+    focus: 50, phoneFocus: 50,
+    theme: "Explore",
+    topic: "Departmental showcases",
+    title: "What are you working on?",
+    intro: "A department can be little more than a name on an org chart until you meet someone who works there. At DISHA, each booth gave visitors a place to start that conversation.",
+    detail: "The departmental showcases put the people who do the work on hand to explain it. Think about a handoff between two teams. One team knows what went into a request. The other knows what happens once it arrives. A booth is a good place to put those two accounts side by side."
+  },
+  // EVENT 02   |   CONNECT
+  {
+    url: IMAGES.CONNECT,
+    caption: "",
+    alt: "",
+    focus: 50, phoneFocus: 50,
+    theme: "Connect",
+    topic: "Technical talks and panels",
+    title: "How did you decide?",
+    intro: "Technical talks and panels gave colleagues a chance to ask about the choices behind a project. Which options did the team consider? What made one approach worth pursuing?",
+    detail: "Technical talks gave individual speakers room to walk through a problem. Panels brought several perspectives to the same discussion. One question worth asking both a presenter and a panelist is what evidence would have changed their minds."
+  },
+  // EVENT 03   |   INNOVATE
+  {
+    url: IMAGES.INNOVATE,
+    caption: "",
+    alt: "",
+    focus: 50, phoneFocus: 50,
+    theme: "Innovate",
+    topic: "#BeHackfest",
+    title: "Can you show me?",
+    intro: "For the teams behind #BeHackfest projects, the demonstrations were a chance to put their ideas in front of colleagues. For visitors, it was a chance to see how an idea worked and ask what the team might try next.",
+    detail: "At #BeHackfest demonstrations, visitors could follow an idea from the problem the team chose to the solution they built. One way to understand a prototype is to ask its creators to show you the same task twice. How does it work today? What changes with the prototype?"
+  },
+  // EVENT 04   |   GROW
+  {
+    url: IMAGES.GROW,
+    caption: "",
+    alt: "",
+    focus: 50, phoneFocus: 50,
+    theme: "Grow",
+    topic: "Career stories and speed mentoring",
+    title: "How did you get here?",
+    intro: "Colleagues shared the paths they took into their roles. Speed mentoring gave people a chance to ask a more personal question. How do you know when you’re ready for a new role?",
+    detail: "Career stories gave colleagues a view of the decisions behind a job title. Speed mentoring brought the focus back to the person asking for advice. A useful place to begin is a decision you face today, especially one your mentor has faced before."
+  },
+];
+
+// KEEP LEARNING   |   HEADING AND TEXT FOR EACH TAB
+const lessons = [
+  // EXPLORE
+  [
+    "Visit the team next door.",
+    "Pick a team that takes over when your work ends. Ask someone to show you what happens next, and offer to walk them through your side of the handoff."
+  ],
+  // CONNECT
+  [
+    "Meet over coffee.",
+    "Invite a colleague you rarely work with to coffee. Ask about a decision they made recently and what helped them make it."
+  ],
+  // INNOVATE
+  [
+    "Try a ten-minute demo.",
+    "Show a rough version to someone who would use it. Watch where they pause before you explain anything. What would you change first?"
+  ],
+  // GROW
+  [
+    "Shadow a colleague.",
+    "Watch a colleague use a skill you’d like to learn. Then find a Be University course that lets you practise it."
+  ],
+];
+// ========================== END OF CONTENT SETTINGS =========================
+</script>
+
+<style>
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;--paper:#f7f6ed;--ink:#102e25;--lime:#deff66;--pad:5.3vw}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
+button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{padding:0;border:0;background:none}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
+button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+small,.label{font: bold 12px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{height:100vh;height:100svh;min-height:610px;position:relative;isolation:isolate;color:white;background:#11261f;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--pad) 4vh;overflow:hidden}
+#film,#film img,header:before{position:absolute;top:0;left:0;bottom:0;right:0;z-index:-2}
+#film img{opacity:0;transition:opacity 1.5s,transform 13s linear;object-position:var(--focus) center}
+#film img.on{opacity:1;transform:scale(1.085)}
+header:before{content:"";z-index:-1;background:linear-gradient(90deg,#061911e3,transparent 72%),linear-gradient(#07170fc4,transparent 23%,transparent 54%,#031911eb)}
+nav{height:92px;border-bottom:1px solid #ffffff55;font-size:15px}
+nav div{display:flex;gap:3vw;align-items:center}
+.brand{font-size:26px;letter-spacing:-.07em;font-weight:700}
+.brand b{color:var(--lime)}
+h1{width:min(46vw,86vh);margin:22px 0 15px}
+h1 svg{display:block;width:100%}
+.title p{font-size:clamp(28px,3.35vw,64px);line-height:1.1;letter-spacing:-.045em}
+.title .label{display:flex;align-items:center;gap:14px;color:var(--lime);font-size:14px}
+.label i{height:1px;width:46px;background:currentColor}
+.down{display:inline-flex;align-items:center;gap:15px;margin-top:6vh;font-size:16px}
+.down span,.circle{border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;width:46px;height:46px;font-size:22px}
+.down:hover span,.circle:hover{background:var(--lime);color:var(--ink);text-decoration:none}
+#pause{font-size:15px;margin-left:2vw}
+main{padding:0 var(--pad)}
+.lead{padding:8vw 0 6vw;display:grid;grid-template-columns:1fr 3fr;align-items:baseline}
+.lead p{font-size:clamp(30px,3.65vw,78px);letter-spacing:-.045em;line-height:1.11;max-width:36ch}
+.lead strong{color:#487253;font-weight:400}
+#essay{display:grid;grid-template-columns:56% 38%;justify-content:space-between;border-top:1px solid #15392955;padding:4vw 0 7vw}
+figure{position:sticky;top:8vh;height:77vh;align-self:start}
+#zoom{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:var(--ink)}
+#zoom img{object-position:var(--focus) center;transition:transform .8s}
+#zoom:hover img{transform:scale(1.045)}
+#zoom span{position:absolute;bottom:20px;right:20px;background:var(--paper);color:var(--ink)}
+article{min-height:72vh;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:24px;border-bottom:1px solid #15392944}
+article:last-child{border:0}
+article .label{color:#426947}
+h2,h3{font-size:clamp(42px,4.6vw,105px);line-height:1;letter-spacing:-.06em;font-weight:500;text-wrap:balance}
+article p{font-size:clamp(18px,1.4vw,28px);line-height:1.52;max-width:40ch}
+article button{display:none}
+#learn{padding:6vw var(--pad);background:var(--ink);color:var(--paper)}
+#learn .label{color:var(--lime)}
+#learn h2{margin:4vw 0;max-width:23ch;font-size:clamp(43px,6.3vw,140px)}
+#learn button,#learn a{font-size:18px;border-bottom:1px solid;padding:8px 0;color:var(--lime)}
+footer{padding:30px var(--pad);font-size:14px}
+dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;background:#061710;color:white;padding:3vw}
+dialog[open]{display:flex;flex-direction:column;gap:20px}
+dialog img{object-fit:contain;min-height:0}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){nav{height:74px}
+.brand{font-size:21px}
+nav div{font-size:13px}
+h1{width:66vw}
+#essay{display:block}
+figure{display:none}
+article{min-height:0;padding:38px 0}
+article button{display:block;width:100%;position:relative}
+article img{aspect-ratio:1.6}
+article .circle{position:absolute;bottom:10px;right:10px;background:var(--ink);color:white}
+.lead{display:block;padding:65px 0}
+.lead p{margin-top:24px}
+#learn{padding-block:55px}
+#learn h2{margin:40px 0}
+}
+@media(max-width:600px){.title{margin-top:32vh;margin-top:32svh}
+h1{width:81vw;margin:12px 0}
+.title .label{font-size:11px}
+.down{margin-top:22px;font-size:14px}
+.down span,.circle{width:38px;height:38px}
+header{padding-bottom:24px;min-height:660px}
+header:before{background:linear-gradient(#06150fee,transparent 29%,#03160f44 42%,#04180fc9 62%,#05180ff5)}
+#film img{height:73%;-webkit-mask-image:linear-gradient(black 65%,transparent 100%);mask-image:linear-gradient(black 65%,transparent 100%);object-position:var(--portrait) center}
+.row{gap:10px}
+#pause{margin:0}
+.brand{font-size:18px}
+nav div{font-size:12px}
+footer,dialog{font-size:12px}
+dialog{padding:20px}
+dialog .circle{flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*{transition:none!important;transform:none!important}
+}
+nav div,.down,.title .label{gap:0}
+nav div>*+*{margin-left:2.4vw}
+.down span{margin-right:14px}
+.title i{margin:0 14px}
+article{gap:0}
+article h2{width:100%}
+article h2 button{font:inherit;letter-spacing:inherit}
+article>*+*{margin-top:24px}
+#pause{font-size:0}
+#pause[aria-label^="Pause"]:before{content:"";width:4px;height:13px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+#pause[aria-label^="Play"]:before{content:"";border:7px solid transparent;border-left:11px solid currentColor;margin-left:9px}
+@media(max-width:600px){}
+@media(max-width:370px){.brand{font-size:16px}
+nav div{font-size:11px}
+}
+article button img{height:auto;object-position:var(--focus) center}
+#pause:before{display:block}
+#gallery img{height:0;flex:1}
+#gallery .row{flex-shrink:0}
+#transport{border-top:1px solid #fff6;padding-top:18px}
+#transport button{margin-left:10px;flex-shrink:0}
+#transport .controls{display:flex;align-items:center}
+#sceneName{font-size:18px}
+#chapters .read{display:block;text-align:left;text-decoration:none;width:100%}
+.read strong{display:block;font-size:16px;margin-top:28px;text-decoration:underline;text-underline-offset:5px}
+.read:hover strong,#voices button:hover em{color:#548130}
+#people{border-top:1px solid #15392955;padding:6vw 0 8vw}
+#people h2{margin-bottom:24px}
+#voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin-top:4vw}
+#voices button{text-align:left;display:flex;flex-direction:column;align-items:start;text-decoration:none;border-top:3px solid var(--ink);padding-top:20px;overflow-wrap:anywhere}
+#voices b{color:#456647;font-size:14px}
+#voices span{display:block;margin:22px 0 32px;font-size:clamp(24px,2.3vw,56px);line-height:1.18;letter-spacing:-.035em}
+#voices em{margin-top:auto;font:16px Arial;text-decoration:underline;text-underline-offset:5px}
+#learn h2{margin:0 0 3vw;font-size:clamp(44px,5vw,104px)}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+#tabs button{font-size:clamp(15px,1.7vw,32px);color:var(--paper);border:1px solid #ffffff69;padding:18px 0}
+#tabs button[aria-selected=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+#tabs button:focus-visible{outline-color:white;outline-offset:-6px}
+#lesson{padding:4vw 0 2vw;min-height:260px}
+#lesson h3{font-size:clamp(32px,3.2vw,64px);margin:0 0 18px}
+#lesson p{font-size:clamp(19px,1.6vw,30px);max-width:56ch}
+#learn #university{display:inline-block;padding:12px 0}
+#detail{background:var(--paper);color:var(--ink);max-width:660px;width:92vw;height:auto;max-height:88vh;margin:auto;padding:clamp(22px,3vw,56px);overflow:auto;overflow-wrap:anywhere}
+#detail[open]{display:block}
+#detail::backdrop{background:#02140ec9}
+#detail .circle{border-color:currentColor;flex-shrink:0}
+#detail h2{font-size:clamp(30px,3vw,46px);margin:22px 0}
+#detail p{white-space:pre-line;font-size:19px;line-height:1.53}
+@media(max-width:850px){#voices{display:block}
+#voices button{width:100%;margin:30px 0}
+#voices span{margin:12px 0 20px}
+#people{padding:55px 0}
+#lesson{padding:36px 0}
+#learn h2{margin-bottom:30px}
+}
+@media(max-width:600px){#transport button{margin-left:5px}
+#sceneName{font-size:14px;line-height:1.1}
+#transport{padding-top:10px}
+#tabs button{font-size:14px}
+#photosNav{display:none}
+#transport .circle{width:36px;height:36px}
+#lesson{min-height:300px}
+.title{margin-top:28vh}
+}
+article p{cursor:pointer}
+.read strong{margin:0}
+#transport>div:first-child{max-width:65%;overflow-wrap:anywhere}
+#sceneName{line-height:1.15}
+#university[hidden]{display:none!important}
+@media(max-width:600px){#transport>div:first-child{max-width:57%}
+#transport{line-height:1.05}
+}
+#detail #storyPhoto{margin:28px 0 0;overflow:hidden}
+#detail #storyPhoto img{display:block;width:100%;height:auto;max-height:45vh;object-fit:contain}
+#voices button{padding:0;border:none}
+.portrait{display:block;position:relative;overflow:hidden;width:100%;padding-bottom:77%;background:#cbb99d}
+#voices .portrait{margin-bottom:22px}
+.portrait img,#detail #storyPhoto.portrait img{position:absolute;top:0;left:0;width:100%;height:100%;max-height:none;object-fit:cover;filter:grayscale(1) sepia(.58) contrast(1.06);transform-origin:var(--x) var(--y);object-position:var(--x) var(--y);transform:scale(var(--size));transition:transform .6s}
+#voices button:hover img{transform:scale(calc(var(--size) + .035))}
+#detail #storyPhoto.portrait{padding-bottom:65%}
+#detail .row{position:sticky;top:-1px;background:var(--paper);z-index:2}
+#voices b{font-weight:600}
+#learn{padding:5vw var(--pad) 6vw;background:#0d2c23}
+#learn h2{font-size:clamp(46px,5vw,100px);margin:0 0 3vw}
+#deck{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(0,1fr);gap:12px}
+#tabs{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:10px}
+#tabs button{display:grid;grid-template-columns:2em 1fr 1em;align-items:center;text-align:left;background:#1c4035;border:1px solid #ffffff18;border-radius:5px;padding:18px 2vw;color:#f7f6ed;font-size:clamp(24px,2.35vw,53px);letter-spacing:-.045em;text-decoration:none;transition:background .24s,color .24s}
+#tabs button:hover{background:#305547}
+#tabs button[aria-selected=true]{color:#0d2c23;background:var(--lime);border-color:var(--lime)}
+#tabs button:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+#tabs small{font:14px monospace;letter-spacing:0;opacity:.8}
+#tabs svg{width:.85em;justify-self:end;transition:transform .35s;transform:rotate(-45deg)}
+#tabs [aria-selected=true] svg{transform:rotate(180deg)}
+#paper{grid-column:1;grid-row:1;padding:3vw 3.6vw;border-radius:5px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+#lesson{min-height:0;padding:0}
+#lesson .row{height:clamp(56px,5vw,95px);margin-bottom:2vw}
+#lesson .label{color:#365346}
+#lesson svg{height:100%;width:auto;color:#29624a}
+#lesson h3{font-size:clamp(38px,3.65vw,85px);max-width:17ch;line-height:1.03;margin:0 0 18px}
+#lesson p{max-width:46ch;font-size:clamp(17px,1.42vw,30px);line-height:1.48}
+#learn #university{align-self:flex-start;color:var(--ink);font-size:17px;margin-top:3vw;padding:6px 0;font-weight:600;text-decoration:none}
+#learn #university:hover{color:#467053}
+@media(max-width:850px){#learn{padding-block:52px}
+#learn h2{margin-bottom:28px}
+#deck{display:flex;flex-direction:column;gap:0}
+#tabs{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:6px;margin-bottom:6px}
+#tabs button{font-size:clamp(18px,4vw,26px);padding:14px 12px;grid-template-columns:1.5em 1fr .8em}
+#tabs small{font-size:11px}
+#tabs [aria-selected=true] svg{transform:rotate(90deg)}
+#paper{padding:26px;min-height:385px}
+#lesson .row{margin-bottom:24px}
+#lesson h3{font-size:36px}
+#learn #university{margin-top:30px}
+#voices .portrait{padding-bottom:68%}
+}
+@media(max-width:380px){#tabs small{display:none}
+#tabs button{grid-template-columns:1fr 1em}
+#paper{padding:18px}
+}
+#voices button[data-tone="1"] img{filter:grayscale(1) sepia(.68) hue-rotate(-19deg) saturate(1.18) contrast(1.04)}
+#voices button[data-tone="2"] img{filter:grayscale(1) sepia(.33) hue-rotate(-6deg) contrast(1.09)}
+#voices button[data-tone="3"] img{filter:grayscale(1) sepia(.76) saturate(1.12) contrast(1.04)}
+#detail #storyPhoto.portrait img{filter:none}
+#learn{padding:3.5vw var(--pad) 4vw}
+#learn h2{font-size:clamp(38px,4vw,82px);margin-bottom:1.9vw}
+#deck{gap:8px;grid-template-columns:minmax(0,1.96fr) minmax(0,1fr)}
+#tabs{gap:6px}
+#tabs button{font-size:clamp(21px,1.95vw,42px);padding:10px 1.65vw}
+#paper{padding:1.8vw 2.3vw}
+#lesson .row{height:clamp(35px,3vw,64px);margin-bottom:.65vw}
+#lesson h3{font-size:clamp(30px,2.8vw,64px);max-width:100%;margin:0 0 12px}
+#lesson p{max-width:58ch;font-size:clamp(17px,1.32vw,28px);line-height:1.4}
+#learn #university{margin-top:1.4vw;padding:4px 0;font-size:16px}
+@media(max-width:850px){
+ #learn{padding-block:34px}
+#learn h2{margin-bottom:18px}
+ #deck{display:grid;grid-template-columns:1fr;gap:6px}
+#tabs,#paper{grid-area:auto}
+#tabs{margin-bottom:0}
+#tabs button{font-size:clamp(17px,4vw,23px);padding:10px 12px;min-height:46px}
+ #paper{padding:18px 20px;min-height:0}
+#lesson .row{margin-bottom:12px}
+ #lesson h3{font-size:30px}
+#learn #university{margin-top:18px}
+}
+header nav.row{background:rgba(5,24,19,.94);margin:0 calc(-1 * var(--pad));padding:0 var(--pad);height:76px;border-bottom:1px solid #ffffff26;backdrop-filter:blur(14px)}
+nav div{font-size:16px}
+.title .down{margin-top:4.8vh;min-height:54px;padding:0 22px 0 25px;border-radius:32px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:600;letter-spacing:-.025em;transition:background .25s;text-decoration:none}
+.down svg{margin-left:24px;transition:transform .25s}
+.down:hover{background:var(--lime)}
+.down:hover svg{transform:translateY(3px)}
+#transport{padding:0;border:none}
+#sceneName{font-size:14px;color:#f5f6eeeb;line-height:1.35;text-shadow:0 1px 5px #04130e}
+#transport button{width:40px;height:42px;margin:0;display:grid;place-items:center;color:#ffffffe6}
+#transport button:hover{background:#ffffff16;color:white}
+#transport .marker{width:28px}
+#transport .marker:after{content:"";width:23px;height:2px;background:#fff6}
+#transport .marker[aria-pressed=true]:after{background:var(--lime);height:3px}
+#transport .marker:nth-child(4){margin-right:13px}
+#transport #pause[aria-label^="Pause"]:before{height:12px;border-width:2px}
+#transport #pause[aria-label^="Play"]:before{border-width:6px 0 6px 10px;margin-left:2px}
+@media(max-width:850px){header nav.row{height:65px}
+nav div{font-size:14px}
+}
+@media(max-width:600px){
+ header nav.row{height:61px}
+nav div{font-size:12px}
+ .title .down{font-size:15px;min-height:48px;margin-top:26px;padding:0 18px 0 21px}
+ .down svg{margin-left:17px}
+ #transport{display:block}
+#transport>div:first-child{max-width:100%;min-height:36px;display:flex;align-items:end;align-items:flex-end}
+ #sceneName{font-size:13px}
+ #transport .controls{margin-top:4px}
+ #transport .marker:nth-child(4){margin-right:auto}
+ #transport button{width:44px;height:44px}
+ .title{margin-top:22vh;margin-top:22svh}
+ header{padding-bottom:12px}
+}
+@media(max-width:360px){nav div{font-size:11px}
+.brand{font-size:15px}
+}
+[hidden]{display:none!important}
+#essay.textOnly{display:block}
+#essay.textOnly figure{display:none}
+#essay.textOnly article{min-height:0;padding:3rem 0}
+#essay.textOnly article p{max-width:64ch}
+#detail #storyPhoto img:not([src]){display:none}
+</style>
+</head>
+<body>
+<header id="top">
+<div id="film" aria-hidden="true"></div>
+<nav class="row"><a class="brand" href="#top">Be <b>U</b>niversity</a><div><a href="#story">The day</a><button id="photosNav" onclick="openPhoto(index)">Photos</button><a href="#people" id="peopleNav">People</a><a href="#learn">Keep learning</a></div></nav>
+<div class="title"><div class="label">Bloom Energy India</div>
+<h1 aria-label="DISHA 2026"><svg viewBox="0 0 675 150" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+<path d="M2 3H57C153 3 153 147 57 147H2ZM34 32V118H55C111 118 111 32 55 32Z M139 3H172V147H139Z"/>
+<path d="M296 44H263C261 20 220 22 220 42C220 63 299 51 299 104C299 164 186 167 184 99H217C220 131 266 126 266 106C266 83 187 96 187 43C187 -13 293 -16 296 44Z"/>
+<path d="M311 3H344V59H397V3H430V147H397V89H344V147H311Z M437 147L490 3H505L557 147H523L497 66L471 147Z"/>
+<path fill="var(--lime)" d="M479 147L497 110L515 147Z"/><g fill="var(--lime)" font-family="Arial,sans-serif" font-weight="700" font-size="93" letter-spacing="-6"><text x="570" y="71">20</text><text x="570" y="146">26</text></g></svg></h1>
+<p>India Talent Day</p><a class="down" href="#story">Inside the Day of Learning<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+<div class="row" id="transport"><div><span id="sceneName"></span></div><div class="controls" role="group" aria-label="Cover slideshow"><button class="marker" aria-label="Show photo 1" onclick="paused=true;show(0)"></button><button class="marker" aria-label="Show photo 2" onclick="paused=true;show(1)"></button><button class="marker" aria-label="Show photo 3" onclick="paused=true;show(2)"></button><button class="marker" aria-label="Show photo 4" onclick="paused=true;show(3)"></button><button aria-label="Previous cover photo" onclick="step(-1)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l-6 6 6 6"/></svg></button><button aria-label="Next cover photo" onclick="step(1)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3l6 6 -6 6"/></svg></button><button id="pause"></button></div></div>
+</header>
+
+<main id="story"><section class="lead"><div class="label">The day</div><p>Who better to learn from than the team next door? <strong>At DISHA, Bloom India colleagues took turns as teachers, mentors and students.</strong></p></section>
+<section id="essay" aria-label="Four questions from the day"><figure><button id="zoom" aria-label="Read more about this scene"><img alt=""><span class="circle">+</span></button></figure><div id="chapters"></div></section><section id="people"><h2>People of DISHA</h2><div id="voices"></div></section></main>
+<section id="learn"><h2>Keep Learning</h2><div id="deck"><div id="tabs" role="tablist" aria-orientation="vertical" aria-label="Learning themes"></div><div id="paper"><div id="lesson" role="tabpanel" tabindex="0"><div class="row"><span class="label" id="theme"></span><svg id="symbol" aria-hidden="true" viewBox="0 0 76 72" fill="none" stroke="currentColor" stroke-width="1.8"></svg></div><h3></h3><p></p></div><a id="university"></a></div></div></section>
+<footer class="row"><strong>Bloom Energy India</strong><span>DISHA 2026</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="gallery" aria-label="DISHA photographs"><div class="row"><span id="count" aria-live="polite"></span><button class="circle" aria-label="Close" onclick="viewer.close()">×</button></div><img alt=""><div class="row"><button class="circle" aria-label="Previous" onclick="move(-1)">←</button><span id="caption"></span><button class="circle" aria-label="Next" onclick="move(1)">→</button></div></dialog>
+<dialog id="detail" aria-labelledby="headline"><div class="row"><div id="kind" class="label"></div><button class="circle" aria-label="Close story" onclick="this.closest('dialog').close()">×</button></div><h2 id="headline"></h2><p id="storyBody"></p><div id="storyPhoto"></div></dialog>
+<script>
+// ===== COVER AND PHOTO VIEWER =====
+const $ = selector => document.querySelector(selector);
+const viewer = $('#gallery');
+const detail = $('#detail');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const markers = [...document.querySelectorAll('.marker')];
+const film = $('#film');
+let index = 0, active = -1, paused = reduce.matches, timer, photo = 0;
+const available = () => events.map((event, i) => event.url ? i : -1).filter(i => i >= 0);
+const caption = i => events[i].caption || events[i].topic;
+
+function setImage(img, item) {
+  img.hidden = true;
+  img.alt = item.alt || '';
+  img.onload = () => img.hidden = false;
+  img.onerror = () => {
+    img.hidden = true;
+    console.warn('DISHA image unavailable', item.topic || item.name);
+    if (img.parentNode === film) {
+      item.url = '';
+      show(index);
+      sync(true);
+    }
+  };
+  if (item.url) img.src = item.url;
+  else img.removeAttribute('src');
+}
+
+events.forEach((event, i) => {
+  const image = new Image();
+  image.style.setProperty('--focus', event.focus + '%');
+  image.style.setProperty('--portrait', event.phoneFocus + '%');
+  film.append(image);
+  setImage(image, event);
+  markers[i].ariaLabel = 'Show ' + caption(i);
+});
+
+function show(i) {
+  clearTimeout(timer);
+  const ids = available();
+  index = ids.includes(i) ? i : (ids[0] || 0);
+  $('#photosNav').hidden = !ids.length;
+  $('.controls').hidden = ids.length < 2;
+  $('#sceneName').textContent = ids.length ? caption(index) : '';
+  markers.forEach((marker, j) => {
+    marker.hidden = !ids.includes(j);
+    marker.setAttribute('aria-pressed', index === j);
+    film.children[j].classList.toggle('on', j === index);
+  });
+  $('#pause').setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  if (ids.length > 1 && !paused && !document.hidden && !viewer.open && !detail.open && scrollY < innerHeight) {
+    timer = setTimeout(() => show(ids[(ids.indexOf(index) + 1) % ids.length]), 8500);
+  }
+}
+function step(n) {
+  const ids = available();
+  paused = true;
+  show(ids[(ids.indexOf(index) + n + ids.length) % ids.length]);
+}
+$('#pause').onclick = () => { paused = !paused; show(index); };
+document.addEventListener('visibilitychange', () => show(index));
+reduce.onchange = () => { paused = reduce.matches; show(index); };
+show(0);
+
+function move(n) {
+  const ids = available();
+  if (!ids.length) return viewer.close();
+  const pos = (ids.indexOf(photo) + n + ids.length) % ids.length;
+  photo = ids[pos];
+  setImage($('#gallery img'), events[photo]);
+  $('#count').textContent = (pos + 1) + ' / ' + ids.length;
+  $('#caption').textContent = caption(photo);
+  $('#gallery .row:last-child button:first-child').hidden = ids.length < 2;
+  $('#gallery .row:last-child button:last-child').hidden = ids.length < 2;
+}
+function openPhoto(i) {
+  clearTimeout(timer);
+  photo = i;
+  move(0);
+  viewer.showModal();
+}
+viewer.onclose = () => show(index);
+viewer.onkeydown = e => {
+  if (e.key === 'ArrowRight') move(1);
+  if (e.key === 'ArrowLeft') move(-1);
+};
+
+// ===== THE DAY / SCROLLING PHOTO =====
+events.forEach((event, i) => {
+  const article = document.createElement('article');
+  article.innerHTML = '<div class="label"></div><button class="mobilePhoto"><span class="circle">+</span></button><h2><button class="read"></button></h2><p></p><button class="read"><strong>Learn more +</strong></button>';
+  article.querySelector('.label').textContent = '0' + (i+1) + '  /  ' + event.topic;
+  article.querySelector('h2 button').textContent = event.title;
+  article.querySelector('p').textContent = event.intro;
+  const button = article.querySelector('.mobilePhoto');
+  button.setAttribute('aria-label', 'Read more about ' + event.topic);
+  const img = new Image();
+  img.style.setProperty('--focus', event.focus + '%');
+  button.prepend(img);
+  setImage(img, event);
+  article.querySelectorAll('button, p').forEach(el => el.onclick = () => chapter(i));
+  $('#chapters').append(article);
+});
+let visible = true;
+function sync(force = false) {
+  const next = scrollY < innerHeight;
+  if (visible !== next) { visible = next; show(index); }
+  let current = 0;
+  [...$('#chapters').children].forEach((article, i) => {
+    if (article.getBoundingClientRect().top < innerHeight * .48) current = i;
+    article.querySelector('.mobilePhoto').hidden = !events[i].url;
+  });
+  if (current === active && !force) return;
+  active = current;
+  const img = $('#zoom img');
+  $('#essay').classList.toggle('textOnly', !available().length);
+  $('#essay figure').style.visibility = events[active].url ? 'visible' : 'hidden';
+  setImage(img, events[active]);
+  img.style.setProperty('--focus', events[active].focus + '%');
+  if (!reduce.matches) img.animate([{opacity:.45},{opacity:1}], 430);
+}
+window.addEventListener('scroll', () => sync(), {passive:true});
+window.addEventListener('resize', () => sync(true));
+sync();
+$('#zoom').onclick = () => chapter(active);
+
+// ===== STORY WINDOWS AND INDEPENDENT EMPLOYEE PORTRAITS =====
+function portrait(frame, person) {
+  frame.className = 'portrait';
+  frame.style.cssText = '--x:' + person.x + '%;--y:' + person.y + '%;--size:1';
+  const img = new Image();
+  frame.append(img);
+  setImage(img, person);
+  img.onerror = () => frame.hidden = true;
+}
+function showcase(label, title, body, item, isPerson = false) {
+  clearTimeout(timer);
+  $('#kind').textContent = label;
+  $('#headline').textContent = title;
+  $('#storyBody').textContent = body;
+  const frame = $('#storyPhoto');
+  frame.textContent = '';
+  frame.className = '';
+  frame.style.cssText = '';
+  frame.hidden = !item.url;
+  if (item.url && isPerson) portrait(frame, item);
+  else if (item.url) {
+    const image = new Image();
+    frame.append(image);
+    setImage(image, item);
+  }
+  detail.showModal();
+  detail.scrollTop = 0;
+}
+function chapter(i) {
+  const event = events[i];
+  showcase(event.theme + ' / ' + event.topic, event.title, event.detail, event);
+}
+detail.onclose = () => show(index);
+detail.onclick = e => {
+  const r = detail.getBoundingClientRect();
+  if (e.target === detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) detail.close();
+};
+people.forEach((person, i) => {
+  const {name, quote, story, url} = person;
+  if (!name && !quote && !story && !url) return;
+  const button = document.createElement('button');
+  button.dataset.tone = i + 1;
+  const frame = document.createElement('div');
+  if (url) { portrait(frame, person); button.append(frame); }
+  const byline = document.createElement('b');
+  byline.textContent = name;
+  const pull = document.createElement('span');
+  pull.textContent = quote ? '“' + quote + '”' : '';
+  button.append(byline, pull);
+  if (story) {
+    const link = document.createElement('em');
+    link.textContent = 'Read the story +';
+    button.append(link);
+  }
+  button.setAttribute('aria-label', name || person.alt || 'Employee ' + (i+1));
+  button.onclick = () => showcase(name, pull.textContent, story, person, true);
+  $('#voices').append(button);
+});
+const total = $('#voices').children.length;
+$('#people').hidden = $('#peopleNav').hidden = !total;
+if (total) $('#voices').style.gridTemplateColumns = 'repeat(' + total + ',minmax(0,1fr))';
+
+// ===== KEEP LEARNING =====
+const emblems=[
+ Array.from({length:6},(_,i)=>'<circle cx="'+(27+i*4.5)+'" cy="36" r="'+(25-i*1.8)+'"/>').join(''),
+ '<circle cx="28" cy="36" r="23"/><circle cx="48" cy="36" r="23"/><circle cx="38" cy="36" r="23"/>',
+ Array.from({length:12},(_,i)=>'<path d="M38 6V27" transform="rotate('+i*30+' 38 36)"/>').join('')+'<circle cx="38" cy="36" r="5"/>',
+ Array.from({length:5},(_,i)=>'<path d="M9 '+(30+8*i)+' L38 '+(6+8*i)+' L67 '+(30+8*i)+'"/>').join('')
+];
+function selectLesson(i){
+ [...$('#tabs').children].forEach((b,j)=>{b.tabIndex=i===j?0:-1;b.setAttribute('aria-selected',i===j)});
+ $('#theme').textContent='0'+(i+1)+'  /  '+events[i].theme;$('#symbol').innerHTML=emblems[i];
+ if(!reduce.matches)$('#lesson').animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'none'}],240);
+ $('#lesson').setAttribute('aria-labelledby','tab'+i);$('#lesson h3').textContent=lessons[i][0];$('#lesson p').textContent=lessons[i][1]
+}
+events.forEach((s,i)=>{
+ const t=document.createElement('button');t.innerHTML='<small>0'+(i+1)+'</small>'+s.theme+'<svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 14H25M14 3L25 14L14 25"/></svg>';t.id='tab'+i;t.setAttribute('role','tab');t.setAttribute('aria-controls','lesson');t.onclick=()=>selectLesson(i);
+ t.onkeydown=e=>{const j={ArrowUp:(i+3)%4,ArrowDown:(i+1)%4,ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];if(j!==undefined){e.preventDefault();selectLesson(j);$('#tab'+j).focus()}};
+ $('#tabs').append(t)
+});selectLesson(0);
+function fitLessons(){
+ const holder=$('#lesson'),probe=holder.cloneNode(true);
+ probe.removeAttribute('tabindex');probe.setAttribute('aria-hidden','true');
+ probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;min-height:0;width:'+holder.offsetWidth+'px';
+ $('#paper').append(probe);
+ let h=0;
+ for(const [title,copy] of lessons){
+  probe.querySelector('h3').textContent=title;probe.querySelector('p').textContent=copy;h=Math.max(h,probe.offsetHeight)
+ }
+ probe.remove();holder.style.minHeight=h+'px'
+}
+fitLessons();window.addEventListener('resize',fitLessons);document.fonts.ready.then(fitLessons);
+
+const university = $('#university');
+university.hidden = !BE_U_URL;
+if (BE_U_URL) {
+  university.href = BE_U_URL;
+  university.textContent = 'Visit Be University →';
+}
+</script>
+</body>
+</html>
